@@ -1,6 +1,7 @@
 // Halaman utama daftar alarm, jam digital real-time, cuaca daerah, dan kontrol akun pengguna
 
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React from "react";
 import {
   ActivityIndicator,
@@ -94,6 +95,26 @@ export default function AlarmScreen() {
           </View>
 
           <View style={homeStyles.headerActions}>
+            {/* Pintasan ke halaman Pusat Notifikasi (Modul 6) */}
+            <Pressable
+              onPress={() => router.push("/notifications")}
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 17,
+                backgroundColor: "rgba(255, 255, 255, 0.16)",
+                borderWidth: 1,
+                borderColor: "rgba(255, 255, 255, 0.24)",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+              hitSlop={6}
+              accessibilityRole="button"
+              accessibilityLabel="Buka pusat notifikasi"
+            >
+              <Ionicons name="notifications-outline" size={18} color="#ffffff" />
+            </Pressable>
+
             <ThemeToggle />
 
             {/* Tombol keluar akun (Sign Out) beserta indikator loading */}

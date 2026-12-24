@@ -12,6 +12,10 @@ import {
 } from "@/services/alarmRepositoryService";
 import { validateAndBuildAlarmAsync } from "@/services/alarmValidationService";
 import { triggerLightImpactAsync } from "@/services/hapticsService";
+import {
+  cancelAlarmLocalNotificationAsync,
+  scheduleAlarmLocalNotificationAsync,
+} from "@/services/notifications/localNotificationService";
 import type { AlarmItem } from "@/types/alarm";
 
 export function useAlarmManager() {
@@ -113,6 +117,14 @@ export function useAlarmManager() {
       )
     );
 
+    // Sinkronkan penjadwalan notifikasi lokal alarm sesuai status aktif/nonaktif
+    const updatedAlarm = { ...target, isActive: nextActive };
+    if (nextActive) {
+      void scheduleAlarmLocalNotificationAsync(updatedAlarm).catch(() => {});
+    } else {
+      void cancelAlarmLocalNotificationAsync(id).catch(() => {});
+    }
+
     if (userId && isConfigured) {
       toggleAlarmActiveInDbAsync(userId, id, nextActive).catch(
         (error: Error) => {
@@ -132,6 +144,7 @@ export function useAlarmManager() {
     const previousList = alarms;
     setSyncError(null);
     setAlarms((prev) => prev.filter((item) => item.id !== id));
+    void cancelAlarmLocalNotificationAsync(id).catch(() => {});
 
     if (userId && isConfigured) {
       deleteAlarmFromDbAsync(userId, id).catch((error: Error) => {
@@ -230,6 +243,13 @@ export function useAlarmManager() {
           );
         } else {
           setAlarms((prev) => [savedAlarm, ...prev]);
+        }
+
+        // Jadwalkan atau batalkan notifikasi lokal harian sesuai status alarm yang disimpan
+        if (savedAlarm.isActive) {
+          void scheduleAlarmLocalNotificationAsync(savedAlarm).catch(() => {});
+        } else {
+          void cancelAlarmLocalNotificationAsync(savedAlarm.id).catch(() => {});
         }
 
         closeAlarmModal();

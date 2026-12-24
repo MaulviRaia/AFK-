@@ -5,15 +5,22 @@ import { StatusBar } from "expo-status-bar";
 import React, { useEffect } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { NotificationProvider } from "@/context/NotificationContext";
 import { ThemeProvider, useTheme } from "@/context/ThemeContext";
+import { configureForegroundNotificationHandler } from "@/services/notifications/notificationHandler";
 import { authStyles } from "@/styles/authStyles";
 
-// Komponen pembungkus paling atas untuk menyuplai tema dan status sesi autentikasi
+// Aktifkan tampilan spanduk dan suara notifikasi ketika aplikasi sedang terbuka (foreground)
+configureForegroundNotificationHandler();
+
+// Komponen pembungkus paling atas untuk menyuplai tema, sesi autentikasi, dan listener notifikasi global
 export default function RootLayout() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <RootStack />
+        <NotificationProvider>
+          <RootStack />
+        </NotificationProvider>
       </AuthProvider>
     </ThemeProvider>
   );
@@ -85,6 +92,13 @@ function RootStack() {
             name="alarm-detail"
             options={{
               title: "Detail & Status Alarm",
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
+            name="notifications"
+            options={{
+              title: "Pusat Notifikasi",
               headerShown: false,
             }}
           />

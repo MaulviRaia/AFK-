@@ -42,3 +42,12 @@ example
 # generated native folders
 /ios
 /android
+
+# Supabase CLI temporary files
+supabase/.temp/
+
+# Firebase Admin SDK / Service Account keys (NEVER commit)
+*-firebase-adminsdk-*.json
+*service-account*.json
+serviceAccountKey.json
+

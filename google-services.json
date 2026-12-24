@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "879781287355",
+    "project_id": "fir-6-ea54d",
+    "storage_bucket": "fir-6-ea54d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:879781287355:android:fabbf11e0d04cbe865a09e",
+        "android_client_info": {
+          "package_name": "afk.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUzI2zJYUnQ8q8P9JtZkOtlvZnqUuOiDg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
